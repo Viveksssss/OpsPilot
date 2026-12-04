@@ -46,6 +46,22 @@ class Settings(BaseSettings):
     # Milvus
     milvus_uri: str = "http://127.0.0.1:19530"
     
+    
+    # Anthropic
+    anthropic_api_key: str | None = None
+    anthropic_base_url: str | None = None
+    anthropic_model: str = "claude-sonnet-4-5"
+    
+    # OpenAI-compatible
+    openai_api_key: str | None = None
+    openai_base_url: str = "https://api.deepseek.com"
+    openai_model: str = "deepseek-flash"
+    
+    # Model Gateway
+    model_provider: str = "openai"
+    model_timeout: float = 60.0
+    model_max_retries: int = 2
+    
     @property
     def is_production(self) -> bool:
         return self.app_env == "production"

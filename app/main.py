@@ -13,6 +13,7 @@ from app.infrastructure.elasticsearch import close_elasticsearch
 from app.infrastructure.milvus import close_milvus
 from app.infrastructure.postgres import close_postgres
 from app.infrastructure.redis import close_redis
+from app.providers import ModelGateway
 
 settings = get_settings()
 logger = structlog.get_logger(__name__)
@@ -33,12 +34,17 @@ async def lifespan(app: FastAPI):
         environment=settings.app_env,
     )
 
+    gateway = ModelGateway()
+    app.state.model_gateway = gateway
+
     try:
-            yield
+        yield
     finally:
-        
+
+        await gateway.close()
+
         logger.info("application_shutdown_started")
-        
+
         results = await asyncio.gather(
             close_elasticsearch(),
             close_redis(),
@@ -55,6 +61,7 @@ async def lifespan(app: FastAPI):
                 )
 
         logger.info("application_shutdown_completed")
+
 
 def create_app() -> FastAPI:
     """Application factory."""

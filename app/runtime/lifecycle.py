@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app.runtime.state import (
     AgentEventType,
@@ -24,7 +24,7 @@ class AgentLifecycle:
             )
 
         state.status = AgentStatus.RUNNING
-        state.started_at = datetime.now(timezone.utc)
+        state.started_at = datetime.now(UTC)
 
         state.add_event(
             AgentEventType.TASK_STARTED,
@@ -92,4 +92,4 @@ class AgentLifecycle:
             )
 
         state.status = status
-        state.finished_at = datetime.now(timezone.utc)
+        state.finished_at = datetime.now(UTC)

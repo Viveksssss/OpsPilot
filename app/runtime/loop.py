@@ -1,17 +1,16 @@
 from __future__ import annotations
 
 import asyncio
-from typing import Any
+from dataclasses import dataclass
+from typing import Protocol
 
-from app.providers.base import BaseModelProvider
 from app.providers.gateway import ModelGateway
 from app.providers.schemas import (
     MessageRole,
     ModelMessage,
-    StopReason,
+    ToolCall,
     ToolDefinition,
 )
-
 from app.runtime.completion import (
     CompletionChecker,
     CompletionDecision,
@@ -21,14 +20,7 @@ from app.runtime.limits import RuntimeLimits
 from app.runtime.state import (
     AgentEventType,
     AgentState,
-    AgentStatus,
 )
-
-
-from dataclasses import dataclass
-from typing import Protocol
-
-from app.providers.schemas import ToolCall
 
 
 @dataclass(slots=True)

@@ -1,4 +1,4 @@
-from enum import Enum
+from enum import StrEnum
 
 from app.providers.schemas import (
     ModelResponse,
@@ -6,7 +6,7 @@ from app.providers.schemas import (
 )
 
 
-class CompletionDecision(str, Enum):
+class CompletionDecision(StrEnum):
     CONTINUE = "continue"
     COMPLETED = "completed"
     PAUSED = "paused"

@@ -2,10 +2,10 @@ import json
 from typing import Any
 
 from openai import (
-    AsyncOpenAI,
     APIConnectionError,
     APIStatusError,
     APITimeoutError,
+    AsyncOpenAI,
     AuthenticationError,
     BadRequestError,
     RateLimitError,
@@ -18,9 +18,9 @@ from app.providers.exceptions import (
     ModelBadRequestError,
     ModelProviderError,
     ModelRateLimitError,
+    ModelResponseError,
     ModelTimeoutError,
     ModelUnavailableError,
-    ModelResponseError,
 )
 from app.providers.schemas import (
     MessageRole,

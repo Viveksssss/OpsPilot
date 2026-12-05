@@ -8,7 +8,6 @@ from app.providers.schemas import (
     ToolCall,
     ToolDefinition,
 )
-
 from app.runtime.engine import AgentEngine
 from app.runtime.limits import RuntimeLimits
 from app.runtime.loop import ToolExecutionResult
@@ -93,7 +92,7 @@ async def test_agent_normal_completion():
         ]
     )
 
-    engine = AgentEngine(gateway=gateway)
+    engine = AgentEngine(gateway=gateway)  # type: ignore
 
     state = await engine.run("检查 order-service 的状态")
 
@@ -147,7 +146,7 @@ async def test_agent_tool_call_and_continue():
     ]
 
     engine = AgentEngine(
-        gateway=gateway,
+        gateway=gateway,  # pyright: ignore[reportArgumentType]
         tool_executor=executor,
     )
 
@@ -201,7 +200,7 @@ async def test_agent_max_steps_limit():
     executor = FakeToolExecutor()
 
     engine = AgentEngine(
-        gateway=gateway,
+        gateway=gateway,  # type: ignore
         tool_executor=executor,
         limits=RuntimeLimits(
             max_steps=1,
@@ -254,7 +253,7 @@ async def test_agent_tool_failure_is_returned_to_model():
             )
 
     engine = AgentEngine(
-        gateway=gateway,
+        gateway=gateway,  # type: ignore
         tool_executor=FailedExecutor(),
     )
 

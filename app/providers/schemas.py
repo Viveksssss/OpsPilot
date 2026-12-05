@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 
-class MessageRole(str, Enum):
+class MessageRole(StrEnum):
     """Enumeration of message roles."""
 
     SYSTEM = "system"
@@ -14,7 +14,7 @@ class MessageRole(str, Enum):
     TOOL = "tool"
 
 
-class StopReason(str, Enum):
+class StopReason(StrEnum):
     """
     Enumeration of stop reasons.
 

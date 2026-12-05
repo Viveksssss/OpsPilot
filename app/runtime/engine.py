@@ -4,7 +4,6 @@ from app.providers.schemas import (
     ModelMessage,
     ToolDefinition,
 )
-
 from app.runtime.lifecycle import AgentLifecycle
 from app.runtime.limits import RuntimeLimits
 from app.runtime.loop import (
@@ -12,7 +11,6 @@ from app.runtime.loop import (
     ToolExecutorProtocol,
 )
 from app.runtime.state import AgentState
-
 
 DEFAULT_SYSTEM_PROMPT = """
 你是 OpsPilot，一个专业的智能运维诊断 Agent。

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from enum import Enum
+from datetime import UTC, datetime
+from enum import StrEnum
 from typing import Any
 from uuid import uuid4
 
@@ -14,10 +14,10 @@ from app.providers.schemas import (
 
 
 def utc_now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
-class AgentStatus(str, Enum):
+class AgentStatus(StrEnum):
     CREATED = "created"
     RUNNING = "running"
     COMPLETED = "completed"
@@ -27,7 +27,7 @@ class AgentStatus(str, Enum):
     PAUSED = "paused"
 
 
-class AgentEventType(str, Enum):
+class AgentEventType(StrEnum):
     TASK_STARTED = "task_started"
     MODEL_REQUESTED = "model_requested"
     MODEL_RESPONDED = "model_responded"

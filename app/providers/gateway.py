@@ -2,10 +2,10 @@ import asyncio
 import random
 
 from app.core.config import get_settings
-from app.providers.base import BaseModelProvider
 from app.providers.anthropic_provider import AnthropicProvider
-from app.providers.openai_provider import OpenAIProvider
+from app.providers.base import BaseModelProvider
 from app.providers.exceptions import ModelProviderError
+from app.providers.openai_provider import OpenAIProvider
 from app.providers.schemas import (
     ModelMessage,
     ModelResponse,

@@ -1,11 +1,10 @@
-import json
 from typing import Any
 
 from anthropic import (
-    AsyncAnthropic,
     APIConnectionError,
     APIStatusError,
     APITimeoutError,
+    AsyncAnthropic,
     AuthenticationError,
     BadRequestError,
     RateLimitError,
@@ -20,7 +19,6 @@ from app.providers.exceptions import (
     ModelRateLimitError,
     ModelTimeoutError,
     ModelUnavailableError,
-    ModelResponseError,
 )
 from app.providers.schemas import (
     MessageRole,

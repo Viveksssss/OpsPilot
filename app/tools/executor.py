@@ -7,10 +7,10 @@ from typing import Any
 import structlog
 from pydantic import ValidationError
 
+from app.providers.schemas import ToolCall
 from app.runtime.loop import ToolExecutionResult
 from app.tools.base import BaseTool, ToolContext
 from app.tools.exceptions import (
-    ToolApprovalRequiredError,
     ToolExecutionRetryableError,
     ToolExecutionTimeoutError,
     ToolNotFoundError,
@@ -20,7 +20,6 @@ from app.tools.exceptions import (
 from app.tools.middleware import ToolMiddleware
 from app.tools.permissions import PermissionManager
 from app.tools.registry import ToolRegistry
-from app.providers.schemas import ToolCall
 
 logger = structlog.get_logger(__name__)
 
@@ -131,8 +130,8 @@ class ToolExecutor:
         try:
             tool = self.registry.get(call.name)
 
-        except KeyError:
-            raise ToolNotFoundError(f"Unknown tool: {call.name}")
+        except KeyError as err:
+            raise ToolNotFoundError(f"Unknown tool: {call.name}") from err
 
         # 权限检查必须在真正执行工具之前。
         self.permission_manager.enforce(

@@ -7,7 +7,6 @@ import structlog
 
 from app.tools.base import BaseTool, ToolContext
 
-
 logger = structlog.get_logger(__name__)
 
 

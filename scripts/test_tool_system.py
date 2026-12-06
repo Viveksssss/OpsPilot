@@ -1,6 +1,7 @@
 import asyncio
 from dataclasses import asdict
 
+from app.providers.schemas import ToolCall
 from app.tools import (
     PermissionManager,
     TenantToolPolicy,
@@ -8,7 +9,6 @@ from app.tools import (
     ToolRegistry,
 )
 from app.tools.builtin import register_builtin_tools
-from app.providers.schemas import ToolCall
 
 
 async def main():

@@ -21,6 +21,7 @@ from app.runtime.state import (
     AgentEventType,
     AgentState,
 )
+from app.context.manager import ContextManager, ContextRequest
 
 
 @dataclass(slots=True)
@@ -53,6 +54,7 @@ class AgentLoop:
         tool_executor: ToolExecutorProtocol | None = None,
         model: str | None = None,
         provider: str | None = None,
+        context_manager: ContextManager | None = None,
     ):
 
         self.gateway = gateway
@@ -68,6 +70,8 @@ class AgentLoop:
 
         self.model = model
         self.provider = provider
+
+        self.context_manager = context_manager
 
     async def run(
         self,
@@ -140,16 +144,51 @@ class AgentLoop:
                 step=state.step_count,
             )
 
+            request_messages = state.messages
+            request_system_prompt = system_prompt
+
+            if self.context_manager is not None:
+                latest_user_message = next(
+                    (
+                        message.content
+                        for message in reversed(state.messages)
+                        if message.role == MessageRole.USER
+                    ),
+                    "",
+                )
+
+                context_result = await self.context_manager.build(
+                    ContextRequest(
+                        messages=state.messages,
+                        system_prompt=system_prompt,
+                        tools=available_tools,
+                        session_id=state.session_id,
+                        tenant_id=state.tenant_id,
+                        memory_query=latest_user_message,
+                    )
+                )
+
+                request_messages = context_result.messages
+                request_system_prompt = context_result.system_prompt
+
+            remaining_output_tokens = self.limits.max_total_tokens - state.total_tokens
+
+            if remaining_output_tokens <= 0:
+                # 保留你原来 RuntimeLimits 的预算终止处理逻辑。
+                # 如果原代码在这里已有 LIMIT_REACHED 分支，
+                # 继续使用原有分支，不要重复实现。
+                raise RuntimeError("Agent token budget exhausted")
+
             # 3. 调用统一 Model Gateway。
             response = await self.gateway.complete(
-                messages=state.messages,
+                messages=request_messages,
                 model=self.model,
                 provider=self.provider,
                 tools=available_tools,
-                system_prompt=system_prompt,
+                system_prompt=request_system_prompt,
                 max_tokens=min(
                     self.limits.max_output_tokens,
-                    self.limits.max_total_tokens - state.total_tokens,
+                    remaining_output_tokens,
                 ),
             )
 
